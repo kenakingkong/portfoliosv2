@@ -9,19 +9,41 @@ useMyHead()
     <section style="height: 100vh">
       <HomeDancingName />
     </section>
-    <section class="section__interim">
+    <!-- <section class="section__interim">
       <p class="section__interim-mono">
         I’m a full stack software engineer.
         <br>
         See my <NuxtLink href="/dev">dev stuff</NuxtLink> →
       </p>
       <p class="section__interim-space">Keep scrolling for everything else ⌄</p>
+    </section> -->
+    <section id="values">
+      <!-- <HomeValues /> -->
+      <HomeValuesV2 />
     </section>
-    <section>
-      <HomeValues />
+    <section id="_mak_archives">
+      <HomeMakArchives />
+    </section>
+    <section class="pet_portraits">
+      <HomePetPortraits />
+    </section>
+    <section class="vlog_gallery">
+      <HomeVlogGallery />
+    </section>
+    <section class="im_a_star">
+      <HomeStar />
+    </section>
+    <section class="dual_face_star">
+      <HomeStarFace />
+    </section>
+    <section class="mold">
+      <HomeSplotch />
     </section>
     <section class="section__content">
-      <p>WIP</p>
+      <p>Always remember to</p>
+      <div class="section__text">
+        ✶LIVE✶LAUGH✶LOVE✶
+      </div>
     </section>
     <footer>
       <div class="section__footer">

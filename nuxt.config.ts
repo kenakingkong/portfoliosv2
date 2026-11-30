@@ -41,6 +41,7 @@ export default defineNuxtConfig({
           "Open+Sans": true,
           "Space+Grotesk": true,
           "Space+Mono": true,
+          "Syne": true,
         },
       },
     ],
