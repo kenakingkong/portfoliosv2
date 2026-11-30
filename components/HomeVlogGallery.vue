@@ -96,9 +96,10 @@ export default {
 
 <template>
   <div class="vlogs">
-    <p class="vlogs-header">
-      A day in my life ✶
-    </p>
+    <HomeSectionHeader>
+      ✶✶✶<br />Do you watch <span style="color: var(--magenta)">vlogs</span> and <span
+        style="color: var(--magenta)">cooking tutorials</span>?
+    </HomeSectionHeader>
     <ul class="gallery">
       <li v-for="(item, index) in items" :key="item.id" class="gallery-list-item">
         <a :href="item.url" :title="`${item.title} - ${item.url}`" class="gallery-item" :id="item.id">
@@ -107,38 +108,14 @@ export default {
         </a>
       </li>
     </ul>
-    <p class="vlogs-footer">
+    <HomeSectionLink>
       Like, follow, subscribe on <a href="https://www.youtube.com/@makenakong">www.youtube.com/@makenakong</a>
-    </p>
+    </HomeSectionLink>
   </div>
 </template>
 
 
 <style lang="css" scoped>
-.vlogs-header {
-  width: 100%;
-  margin: 0;
-  padding: var(--space-2);
-  font-family: var(--font-space);
-  font-size: var(--text-xxl);
-  line-height: 100%;
-  letter-spacing: -5%;
-  color: var(--purple);
-}
-
-.vlogs-footer {
-  width: 100%;
-  margin: 0;
-  padding: var(--space-2);
-  font-family: var(--font-sans);
-  font-weight: bold;
-  font-size: var(--text-xs);
-  line-height: 100%;
-  letter-spacing: -5%;
-  text-align: center;
-  color: var(--purple);
-}
-
 .gallery {
   display: grid;
   grid-template-columns: auto auto auto;
@@ -177,12 +154,6 @@ export default {
 @media only screen and (max-width: 992px) {
   .gallery {
     grid-template-columns: auto auto;
-  }
-}
-
-@media only screen and (max-width: 768px) {
-  .vlogs-header {
-    font-size: var(--text-xl);
   }
 }
 </style>

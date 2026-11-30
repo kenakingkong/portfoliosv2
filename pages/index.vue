@@ -9,41 +9,26 @@ useMyHead()
     <section style="height: 100vh">
       <HomeDancingName />
     </section>
-    <!-- <section class="section__interim">
-      <p class="section__interim-mono">
-        I’m a full stack software engineer.
-        <br>
-        See my <NuxtLink href="/dev">dev stuff</NuxtLink> →
-      </p>
-      <p class="section__interim-space">Keep scrolling for everything else ⌄</p>
-    </section> -->
-    <section id="values">
-      <!-- <HomeValues /> -->
-      <HomeValuesV2 />
+    <section>
+      <HomeValues />
     </section>
-    <section id="_mak_archives">
-      <HomeMakArchives />
-    </section>
-    <section class="pet_portraits">
-      <HomePetPortraits />
-    </section>
-    <section class="vlog_gallery">
-      <HomeVlogGallery />
-    </section>
-    <section class="im_a_star">
-      <HomeStar />
-    </section>
-    <section class="dual_face_star">
+    <section>
       <HomeStarFace />
     </section>
-    <section class="mold">
+    <section>
+      <HomeVlogGallery />
+    </section>
+    <section>
       <HomeSplotch />
     </section>
-    <section class="section__content">
-      <p>Always remember to</p>
-      <div class="section__text">
-        ✶LIVE✶LAUGH✶LOVE✶
-      </div>
+    <section>
+      <HomeArtGallery />
+    </section>
+    <section>
+      <HomeMakArchives />
+    </section>
+    <section>
+      <HomeContact />
     </section>
     <footer>
       <div class="section__footer">
@@ -70,36 +55,6 @@ main {
   flex-direction: column;
 }
 
-.section__interim {
-  width: 100%;
-  max-width: calc(min(100vw, 1440px));
-  min-height: calc(min(75vh, 400px));
-  margin: auto;
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-.section__interim-mono {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: var(--text-md);
-}
-
-.section__interim-space {
-  font-family: var(--font-space);
-  font-size: var(--text-md);
-}
-
-.section__content {
-  width: 100%;
-  max-width: calc(min(100vw, 1440px));
-  min-height: calc(min(40vh, 600px));
-  margin: auto;
-  text-align: center;
-}
-
 .section__footer {
   width: 100%;
   max-width: calc(min(100vw, 1440px));
@@ -115,10 +70,6 @@ main {
 }
 
 @media only screen and (max-width: 600px) {
-  .section__aura {
-    font-size: var(--text-lg);
-  }
-
   .section__footer {
     flex-direction: column;
   }

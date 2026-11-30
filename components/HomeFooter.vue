@@ -99,6 +99,7 @@
   width: 100%;
   display: flex;
   flex-direction: row;
+  margin-top: var(--space-1);
 }
 
 .section__int-links,

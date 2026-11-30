@@ -1,91 +1,75 @@
 <script lang="ts">
-import { ref } from "vue";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default {
   setup() {
-    const content = ref()
-    return { content }
-  },
-  data: () => ({
-    animation: null as GSAPTween | null,
-    breath: null as GSAPTimeline | null,
-  }),
-  mounted() {
-    if (!this.content) return;
+    const isHovered = ref()
 
-    this.animation = gsap.fromTo(
-      this.content,
-      { '--aura-size': '5%' },
-      {
-        '--aura-size': '50%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: this.content,
-          start: 'top 60%',
-          end: 'center center',
-          scrub: true,
-          once: true,
-        },
-      }
-    );
+    const setIsHovered = (value: boolean) => {
+      isHovered.value = value
+    }
 
-    // slow, uneven breathing on top of the scroll-driven size — the swells and
-    // dips have different lengths and depths so it never settles into a steady beat.
-    // start on the last keyframe's value so the loop wraps around without a jump
-    gsap.set(this.content, { '--aura-breath': 0.875 });
-    this.breath = gsap.timeline({ repeat: -1, defaults: { ease: 'sine.inOut' } })
-      .to(this.content, { '--aura-breath': 1.015, duration: 1.1 })
-      .to(this.content, { '--aura-breath': 0.8, duration: 1.6 })
-      .to(this.content, { '--aura-breath': 1.0125, duration: 1.1 })
-      .to(this.content, { '--aura-breath': 0.875, duration: 1.2 });
+    return { isHovered, setIsHovered }
   },
-  unmounted() {
-    if (this.animation) this.animation.kill()
-    if (this.breath) this.breath.kill()
-  },
+  methods: {
+    onMouseEnter() {
+      this.setIsHovered(true)
+    },
+    onMouseLeave() {
+      this.setIsHovered(false)
+    }
+  }
 }
 </script>
 
 <template>
-  <div class="aura" ref="content">
-    <p class="aura-text">✶ ✶ ✶</p>
-    <p class="aura-text">Creativity, craftsmanship and conviction.</p>
-    <p class="aura-text">✶ ✶ ✶</p>
+  <div class="aura">
+    <p :data-active="isHovered" class="aura-text">✶ ✶ ✶</p>
+    <p :data-active="isHovered" class="aura-text">Spending my time
+      and energy on <span class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">creativity</span>,
+      <span class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">craftsmanship</span>, and <span
+        class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">conviction</span>.</p>
   </div>
 </template>
 
 <style lang="css" scoped>
 .aura {
-  --aura-size: 5%;
-  --aura-breath: 1;
-
-  width: 100%;
-  max-width: calc(min(100vw, 1440px));
-  min-height: calc(min(90vh, 800px));
-  margin: auto;
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+  padding: var(--space-2);
+  padding-bottom: var(--space-8);
 
   font-family: var(--font-space);
-  font-size: var(--text-xl);
+  font-size: var(--text-xxl);
+  line-height: 100%;
   letter-spacing: -5%;
-  text-align: center;
-
-  background: radial-gradient(ellipse calc(var(--aura-size) * var(--aura-breath)) calc(var(--aura-size) * var(--aura-breath)) at center, rgba(255, 0, 255, 0.5) 0%, rgba(255, 240, 245, 0.5) 100%);
-  color: var(--light-pink);
+  color: var(--purple);
 }
 
 .aura-text {
   margin: 0;
   padding: 0;
-  max-width: 60vw;
+  transition: color ease-out 600ms;
+}
+
+.aura-text[data-active="true"] {
+  color: var(--light-pink);
+}
+
+.highlight {
+  color: var(--magenta);
+}
+
+.placeholder {
+  display: block;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--magenta);
+}
+
+@media only screen and (max-width: 768px) {
+  .aura {
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
+    padding-bottom: var(--space-4);
+    font-size: var(--text-xl);
+  }
 }
 </style>
