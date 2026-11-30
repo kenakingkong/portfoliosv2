@@ -97,4 +97,10 @@ p {
   line-height: 50%;
   display: inline-block;
 }
+
+@media screen and (max-width: 480px) {
+  p {
+    font-size: var(--text-xl);
+  }
+}
 </style>

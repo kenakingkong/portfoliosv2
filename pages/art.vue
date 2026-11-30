@@ -79,7 +79,7 @@ provide("artUpdateCollection", updateActiveCollection)
         </div>
       </div>
     </section>
-    <section class="section bordered-section">
+    <section id="pet-portraits" class="section bordered-section">
       <h2 class="title">Pet Portraits</h2>
       <ArtPetPortraitGallery />
     </section>
