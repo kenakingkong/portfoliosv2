@@ -97,7 +97,7 @@ export default {
 <template>
   <div class="vlogs">
     <HomeSectionHeader>
-      ✶✶✶<br />Do you watch <span style="color: var(--magenta)">vlogs</span> and <span
+      ✶✶✶<br />Do you watch <span style="color: var(--magenta)">vlogs</span> or <span
         style="color: var(--magenta)">cooking tutorials</span>?
     </HomeSectionHeader>
     <ul class="gallery">

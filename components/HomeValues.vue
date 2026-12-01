@@ -24,10 +24,11 @@ export default {
 <template>
   <div class="aura">
     <p :data-active="isHovered" class="aura-text">✶ ✶ ✶</p>
-    <p :data-active="isHovered" class="aura-text">Spending my time
-      and energy on <span class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">creativity</span>,
+    <p :data-active="isHovered" class="aura-text">Living each day with <span class="highlight"
+        @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">creativity</span>,
       <span class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">craftsmanship</span>, and <span
-        class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">conviction</span>.</p>
+        class="highlight" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">conviction</span>.
+    </p>
   </div>
 </template>
 

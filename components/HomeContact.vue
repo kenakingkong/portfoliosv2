@@ -4,7 +4,7 @@
 <template>
   <div class="container">
     <HomeSectionHeader>
-      ✶✶✶<br />Want to get in <span style="color: var(--magenta)">touch</span> with me?
+      ✶✶✶<br />Do you want to get in <span style="color: var(--magenta)">touch</span> with me?
     </HomeSectionHeader>
     <a href="/contact" class="contact">
       Fill out the form →
