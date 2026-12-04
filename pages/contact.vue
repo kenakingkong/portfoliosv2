@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Wordle from '~/components/Wordle.vue';
 import { useMyHead } from '~/composables';
 useMyHead("Contact")
 </script>
@@ -7,7 +8,9 @@ useMyHead("Contact")
   <GoogleTagManagerNoScript />
   <main>
     <NavBar />
-    <ContactForm />
+    <ContactSection />
+    <!-- <Wordle /> -->
+    <!-- <ContactForm /> -->
   </main>
 </template>
 
