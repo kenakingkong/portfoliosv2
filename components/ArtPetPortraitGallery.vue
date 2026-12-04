@@ -48,14 +48,12 @@ export default {
   <div class="container">
     <ul class="gallery">
       <li v-for="item in items" :key="item.id" class="gallery-item-name-container">
-        <p
-:data-id="item.id" :data-active="activeImageId == item.id" class="gallery-item-name"
+        <p :data-id="item.id" :data-active="activeImageId == item.id" class="gallery-item-name"
           @mouseenter="setActiveImage">{{ item.title }}</p>
       </li>
     </ul>
     <div class="showcase">
-      <img
-v-if="activeImage" :src="activeImage.url_lg" :aria-label="activeImage.title" :alt="activeImage.title"
+      <img v-if="activeImage" :src="activeImage.url_lg" :aria-label="activeImage.title" :alt="activeImage.title"
         class="showcase-item animate-fade-in">
     </div>
   </div>

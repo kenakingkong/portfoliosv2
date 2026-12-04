@@ -32,23 +32,22 @@ export default {
 <template>
   <div>
     <form id="contact-form" @submit="onSubmit">
-      <h1>message me!</h1>
+      <h1>Contact form</h1>
+      <div class="side-by-side">
+        <fieldset>
+          <label for="name-input">Your name</label>
+          <input id="name-input" type="text" name="name" placeholder="namey name" maxlength="255" aria-required="true"
+            required>
+        </fieldset>
+        <fieldset>
+          <label for="email-input">Your email</label>
+          <input id="email-input" type="email" name="email" placeholder="email@email.com" maxlength="255"
+            aria-required="true" required>
+        </fieldset>
+      </div>
       <fieldset>
-        <label for="name-input">your name</label>
-        <input
-id="name-input" type="text" name="name" placeholder="namey name" maxlength="255" aria-required="true"
-          required>
-      </fieldset>
-      <fieldset>
-        <label for="email-input">your email</label>
-        <input
-id="email-input" type="email" name="email" placeholder="email@email.com" maxlength="255"
-          aria-required="true" required>
-      </fieldset>
-      <fieldset>
-        <label for="message-input">your message</label>
-        <textarea
-id="message-input" name="message" placeholder="blah blah blah" rows="3" maxlength="255"
+        <label for="message-input">Your message</label>
+        <textarea id="message-input" name="message" placeholder="blah blah blah" rows="3" maxlength="255"
           aria-required="true" required />
       </fieldset>
       <button type="submit">Send</button>
@@ -65,21 +64,26 @@ div {
 
 form {
   width: 100%;
-  max-width: 600px;
-  margin-left: auto;
-  margin-top: auto;
-  padding: var(--space-4) var(--space-1) var(--space-1);
+  max-width: 800px;
+  margin: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   font-family: var(--font-space);
 }
 
 h1 {
-  text-align: right;
+  font-size: var(--text-xl);
+}
+
+.side-by-side {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-1);
 }
 
 fieldset {
+  width: 100%;
   border: none;
   padding: 0;
   margin: 0;
@@ -87,7 +91,6 @@ fieldset {
 
 label {
   display: block;
-  text-align: right;
   padding-bottom: calc(var(--space-1) / 2);
   padding-right: calc(var(--space-1) / 6);
 }
@@ -99,8 +102,7 @@ textarea {
   background-color: transparent;
   border: 1px solid black;
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  text-align: right;
+  font-size: var(--text-md);
 }
 
 input:focus,
@@ -121,10 +123,9 @@ button {
   background-color: black;
   color: white;
   font-family: var(--font-space);
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: bold;
   cursor: pointer;
-  text-align: right;
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
@@ -136,5 +137,16 @@ button:focus-visible {
   background-color: var(--magenta);
   border: 1px solid var(--magenta);
   outline: 2px solid var(--magenta)
+}
+
+@media only screen and (max-width: 480px) {
+  .side-by-side {
+    flex-direction: column;
+  }
+
+  .button {
+    padding: calc(var(--space-1) / 2) var(--space-1);
+    font-size: var(--text-md);
+  }
 }
 </style>
