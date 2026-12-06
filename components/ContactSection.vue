@@ -1,58 +1,65 @@
 <script lang="ts">
+import { ArtistEntry } from '~/data/artists';
+
 export default {
-  data() {
-  },
   setup() {
-    const result = ref<string>('intro') // intro, play, win, lose, form, done
-    return { result }
+    const state = ref<string>('intro') // intro, play, over, form
+    const wordle = useWorlde()
+
+    watch(() => wordle.outcome?.value, (outcome) => {
+      if (outcome === 'win' || outcome === 'lose') {
+        state.value = 'over'
+      }
+    })
+
+    return { artist: wordle.artist, state, wordle }
   },
-  methods: {
-    onPlay() {
-      this.result = 'play'
-    },
-    onWin() {
-      this.result = 'win'
-    },
-    onLose() {
-      this.result = 'lose'
-    },
-    onForm() {
-      this.result = 'form'
-    },
-    onDone() {
-      this.result = 'done'
-    }
-  }
 }
 </script>
 
 <template>
   <div class="container">
-    <div v-if="result == 'intro'" class="screen">
+    <div v-if="state == 'intro'" class="screen">
       <p class="message">
         Oh so you want to get in touch? You can message me ONLY if you can guess the artist's name. You get
         FIVE tries. If you don't get it, no contact.
       </p>
-      <button class="button" @click="onPlay">Start guessing</button>
+      <button class="button" @click="state = 'play'">Start guessing</button>
     </div>
-    <div v-if="result == 'play'" class="screen">
-      <Wordle @win="onWin" @lose="onLose" />
+    <div v-if="state == 'play'" class="screen">
+      <Wordle :answer="wordle.answer.value" :image-url="artist.imageUrl" :set-outcome="wordle.setOutcome" />
     </div>
-    <div v-if="result == 'win'" class="screen">
-      <p class="message">
-        Wow, you really know your artists!<br />
-      </p>
-      <button class="button" @click="onForm">Send a message</button>
+    <div v-if="state == 'over'" class="screen">
+      <div v-if="wordle.outcome.value == 'win'">
+        <p class="message">
+          Wow, you really know your artists!<br />
+        </p>
+        <button class="button" @click="state = 'form'">Send a message</button>
+        <br />
+        <hr />
+        <p class="message__small">
+          {{ wordle.totalGuesses.value == 5 ? "That was a close one! " : '' }}
+          You guessed {{ wordle.answer }} in {{ wordle.totalGuesses.value }} {{ wordle.totalGuesses.value == 1 ? 'try' :
+            'tries' }}.
+          <WordleArtistShowcase :artist="artist" />
+        </p>
+      </div>
+      <div v-if="wordle.outcome.value == 'lose'">
+        <p class="message">
+          Sorry, you didn't guess the correct artist. Please don't contact me.
+        </p>
+        <p class="message__small">
+          If you really need to get in touch, dm me on social media.
+        </p>
+        <br />
+        <hr />
+        <p class="message__small">
+          The artist was {{ wordle.answer }}.
+        </p>
+        <WordleArtistShowcase :artist="artist" />
+      </div>
     </div>
-    <div v-if="result == 'lose'" class="screen">
-      <p class="message">
-        Sorry, you didn't guess the correct artist. Please don't contact me.
-      </p>
-      <p class="message__small">
-        If you really need to get in touch, dm me on social media.
-      </p>
-    </div>
-    <div v-if="result == 'form'" class="screen">
+    <div v-if="state == 'form'" class="screen">
       <ContactForm />
     </div>
   </div>
@@ -67,8 +74,7 @@ export default {
   padding: var(--space-2);
 }
 
-.screen {
-}
+.screen {}
 
 .message {
   font-family: var(--font-space);
@@ -101,6 +107,7 @@ export default {
   }
 
   .message {
+    margin-top: 0;
     font-size: var(--text-lg);
   }
 
