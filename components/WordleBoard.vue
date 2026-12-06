@@ -254,4 +254,13 @@ export default {
 .cell[data-match-status="invalid"] {
   background-color: rgb(0, 0, 0, 0.1);
 }
+
+@media only screen and (max-width: 560px) {
+  .cell {
+    height: 60px;
+    width: 60px;
+
+    font-size: var(--text-xl);
+  }
+}
 </style>
